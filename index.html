@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automatic Vocal Reporting — Voice &amp; Photo to Google Sheets</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --green: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1.25rem;
+    }
+    .container { max-width: 820px; margin: 0 auto; }
+    header { padding: 2.5rem 0 2rem; border-bottom: 1px solid var(--border); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--green);
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+    h1 { font-size: 2.25rem; line-height: 1.2; margin-bottom: 0.75rem; }
+    .subtitle { font-size: 1.125rem; color: var(--muted); max-width: 640px; }
+    .cta-row { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.75rem; }
+    .btn {
+      display: inline-block;
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+    .btn-primary { background: var(--accent); color: #0f172a; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--accent); }
+    section { padding: 2.25rem 0; border-bottom: 1px solid var(--border); }
+    section:last-of-type { border-bottom: none; }
+    h2 { font-size: 1.35rem; margin-bottom: 1rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+    .card h3 { font-size: 1.02rem; margin-bottom: 0.4rem; color: var(--accent); }
+    .card p { font-size: 0.92rem; color: var(--muted); }
+    .flow {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem;
+      color: var(--green);
+      overflow-x: auto;
+    }
+    ol { padding-left: 1.25rem; color: var(--muted); }
+    ol li { margin-bottom: 0.65rem; }
+    ol li strong { color: var(--text); }
+    footer { padding-top: 2rem; font-size: 0.85rem; color: var(--muted); }
+    code {
+      background: var(--surface);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.88em;
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">Zero-Cost Serverless Stack</span>
+      <h1>Automatic Vocal Reporting</h1>
+      <p class="subtitle">
+        Turn voice notes, receipt photos, and quick messages on Telegram into structured rows in Google Sheets using Google Apps Script and Gemini.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/Clau-dio83/automatic-vocal-reporting" target="_blank" rel="noopener">View Source on GitHub</a>
+        <a class="btn btn-secondary" href="#setup">Quick Setup</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Architecture</h2>
+      <div class="flow">
+        Telegram (Voice / Photo / Text) &rarr; Google Apps Script Webhook &rarr; Gemini 3.5 Flash-Lite (JSON Schema) &rarr; Google Sheets + Inline Undo
+      </div>
+    </section>
+
+    <section>
+      <h2>Built for Real Field Operations</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Voice &amp; Photo Parsing</h3>
+          <p>Speak naturally while working or snap a photo of a bill, weighbridge ticket, or product label. Gemini extracts amounts, dates, quantities, and categories automatically.</p>
+        </div>
+        <div class="card">
+          <h3>Conversational Edits</h3>
+          <p>Made a typo or misspoke an amount? Send a quick follow-up voice note to update the last entry in place, or tap the inline Undo button to wipe it.</p>
+        </div>
+        <div class="card">
+          <h3>$0 Monthly Overhead</h3>
+          <p>Runs entirely inside Google Sheets and Apps Script with no external servers, databases, or recurring SaaS subscriptions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="setup">
+      <h2>5-Minute Setup</h2>
+      <ol>
+        <li><strong>Create a Telegram Bot:</strong> Message <code>@BotFather</code> with <code>/newbot</code> to obtain your API token, and grab your numeric chat ID from <code>@userinfobot</code>.</li>
+        <li><strong>Generate a Gemini API Key:</strong> Create a free key in Google AI Studio.</li>
+        <li><strong>Add <code>Code.gs</code> to Google Sheets:</strong> Open <em>Extensions &gt; Apps Script</em>, paste the script, and insert your token, API key, and allowed chat IDs.</li>
+        <li><strong>Deploy as Web App:</strong> Publish a new Web App deployment (<em>Execute as: Me</em>, <em>Who has access: Anyone</em>) and copy the <code>/exec</code> URL.</li>
+        <li><strong>Activate Webhook:</strong> Paste the URL into <code>WEB_APP_URL</code> and run <code>setWebhook</code> from the Apps Script toolbar.</li>
+      </ol>
+    </section>
+
+    <footer>
+      Open-source under the MIT License. Built with Google Apps Script, Telegram Bot API, and Gemini.
+    </footer>
+  </div>
+</body>
+</html>
