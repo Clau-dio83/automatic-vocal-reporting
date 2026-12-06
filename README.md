@@ -16,7 +16,7 @@ Built originally to manage a 3,000-tree citrus and olive farm at zero recurring 
 - **Anti-Loop Webhook Protection:** Deduplicates incoming Telegram updates via `CacheService` and guarantees HTTP `200 OK` responses so retries never pile up.
 - **$0 Infrastructure:** Runs 100% on free tiers (Telegram Bot API, Google Apps Script, Google Sheets, and Gemini API).
 
-<img width="640" height="360" alt="Gemini_Generated_Gif_9zzj8y9zzj8y9zzj" src="https://github.com/user-attachments/assets/3fc6c37d-cc63-481e-b088-902a9727be2d" />
+  <img width="640" height="360" alt="Gemini_Generated_Gif_emlwwqemlwwqemlw" src="https://github.com/user-attachments/assets/c3b50088-6daf-4244-b6ec-5ba5014f1c05" />
 
 ## Google Sheet Tabs
 
